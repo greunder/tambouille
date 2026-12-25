@@ -1,0 +1,38 @@
+{
+  "name": "tambouille",
+  "version": "0.1.0",
+  "description": "Batch cooking, apéro et labo créatif, chez soi et open source",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "vite build && node --disable-warning=ExperimentalWarning server/index.ts",
+    "serve": "node --disable-warning=ExperimentalWarning server/index.ts",
+    "dev": "vite",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "catalog": "node scripts/build-catalog.ts",
+    "translate": "node scripts/translate.ts",
+    "build:web": "vite build --mode web --base ./ --outDir dist-web --emptyOutDir && node --disable-warning=ExperimentalWarning scripts/build-web.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@fontsource/caprasimo": "^6.0.0",
+    "fastify": "^5.12.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

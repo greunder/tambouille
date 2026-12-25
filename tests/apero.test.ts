@@ -1,0 +1,11 @@
+import { expect, test } from 'vitest'
+import { COCKTAILS } from '../data/cocktails.ts'
+import { aperoNeeds, barStatus, BITE, COCKTAIL, countdown, glasses, missing, okBite, okCocktail, suggestApero } from '../core/apero.ts'
+import { buildShopping } from '../core/shopping.ts'
+import { ALLERGENS, DEFAULT_PROFILE, type Profile } from '../core/types.ts'
+const P = (o: Partial<Profile> = {}): Profile => ({ ...DEFAULT_PROFILE, ...o }), go = (p: Profile, alcohol: 0 | 1 | 2, seed = 1) => suggestApero({ guests: 6, mood: null, alcohol, bar: [], seed }, p)
+test('sans alcool par défaut, même si un niveau est demandé', () => { for (let s = 0; s < 50; s++) { const a = go(P(), 2, s); for (const id of [...a.cocktails, a.soft]) expect(COCKTAIL.get(id)!.alcohol).toBe(0) } })
+test('2 cocktails, 1 sans alcool, 3 bouchées, tous différents', () => { for (let s = 0; s < 50; s++) { const a = go(P({ alcohol: true }), 2, s); expect(new Set([...a.cocktails, a.soft]).size).toBe(3); expect(COCKTAIL.get(a.soft)!.alcohol).toBe(0); expect(a.cocktails.some(c => COCKTAIL.get(c)!.alcohol > 0)).toBe(true); expect(new Set(a.bites).size).toBe(3) } })
+test('allergies respectées', () => { for (let s = 0; s < 100; s++) { const p = P({ alcohol: true, allergies: [ALLERGENS[s % 14]!, 'sulfites'], diet: s % 2 ? 'vegan' : 'omnivore' }), a = go(p, 2, s); for (const c of [...a.cocktails, a.soft].filter(Boolean)) expect(okCocktail(COCKTAIL.get(c)!, p, 2)).toBe(true); for (const b of a.bites) expect(okBite(BITE.get(b)!, p)).toBe(true) } })
+test('quantités pour 6 : 4 verres de chaque', () => { const a = { ...go(P({ alcohol: true }), 2), cocktails: ['mojito', 'mule'], soft: 'concombre-tonic', bites: ['radis-beurre'] }; expect(glasses(a)).toBe(4); const l = buildShopping(aperoNeeds(a)); expect(l.find(x => x.name === 'rhum blanc')!.toBuy).toBe(160); expect(l.find(x => x.name === 'citron vert')!.toBuy).toBe(6); expect(l.find(x => x.name === 'radis')!.toBuy).toBe(400); expect(l.find(x => x.name === 'glaçon')!.toBuy).toBe(1360); expect(countdown(a).length).toBe(3) })
+test('mon bar : faisable et presque', () => { expect(missing(COCKTAIL.get('mule')!, ['vodka'])).toEqual(['ginger beer']); const s = barStatus(COCKTAILS, ['vodka', 'ginger beer']); expect(s.now.map(c => c.id)).toContain('mule'); expect(s.almost.find(x => x.cocktail.id === 'rhum-gingembre')!.lacks).toBe('rhum ambré') })

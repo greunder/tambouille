@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-web
+perso
+.cache
+.DS_Store
+.claude
