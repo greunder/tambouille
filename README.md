@@ -2,6 +2,8 @@
 
 Cuisiner une fois, manger toute la semaine. Choisis tes plats, puis cuisine-les un par un ou tous ensemble, geste par geste. Tout reste sur ton ordinateur : ni compte, ni publicité, ni suivi.
 
+**Essayer en ligne : https://tambouille-app.onrender.com**, sans compte. Tes données restent dans ton navigateur.
+
 ## Lancer
 
 Il faut [Node.js](https://nodejs.org) 22.18 ou plus récent.
