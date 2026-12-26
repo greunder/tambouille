@@ -10,18 +10,18 @@ const VERBS: [Scene, RegExp][] = [
   ['ecraser', /ecras|press(er|ez)|\bmash|crush|squeez|ugniat/],
   ['rincer', /rinc|\blav(er|ez)|egoutt|essor|rinse|drain|\bwash|odced|oplucz|umyj/],
   ['former', /\bform(er|ez)|faconn|roul(er|ez)|boulett|farci|shape|roll|knead|petri|ulep|formuj/],
-  ['couches', /etal|monter|garni|fonc(er|ez)|dispos|napp|couvrir (de|du)|altern|badigeon|rang(er|ez)|repart|spread|layer|arrange|top with|uloz|rozloz/],
+  ['couches', /finir par|\bpos(er|ez)\b|etal|monter|garni|fonc(er|ez)|dispos|napp|couvrir (de|du)|altern|badigeon|rang(er|ez)|repart|spread|layer|arrange|top with|uloz|rozloz/],
   ['saler', /\bsal(er|ez)\b|poivr(er|ez)|parsem|assaisonn|gout(er|ez)|saupoudr|season|sprinkl|\bsalt\b|dopraw|posyp/],
-  ['verser', /vers(er|ez)|ajout|mouill|incorpor|delay|deglac|\badd|pour|stir in|dodaj|wlej|wsyp/],
+  ['verser', /\bvers(er|ez)|remet(tre|tez)|finir (au|a) |ajout|mouill|incorpor|delay|deglac|\badd|pour|stir in|dodaj|wlej|wsyp/],
   ['melanger', /melang|fouett|batt(re|ez)|enrob|remu|egren|\blier|\bmix\b|whisk|stir|combin|beat|toss|wymiesz|miesz|ubij/],
   ['four', /enfourn|gratin|roti|\bau four|\bbak(e|ing)|roast|piecz|piekar/],
   ['mijoter', /mijot|redui|bouill|poch(er|ez)|\bcui(re|sez)|fond(re|ez)|confire|chauff|decongel|simmer|\bboil|\bcook|stew|brais|gotuj|dus/],
-  ['reposer', /repos|refroidi|degorg|gard(er|ez)|\bfiger|marin|laiss|chill|cool|\brest\b|refrigerat|odstaw|ostud/],
+  ['reposer', /repos|reserv|^couvrir$|refroidi|degorg|gard(er|ez)|\bfiger|marin|laiss|chill|cool|\brest\b|refrigerat|odstaw|ostud/],
 ]
 /** Le premier verbe du geste décide ; à défaut, la plaque, le four ou l'attente. */
 export function sceneOf(text: string, step: { active: boolean; res?: Resource }): Scene {
   if (!step.active) return step.res === 'four' ? 'four' : step.res === 'plaque' ? 'mijoter' : 'reposer'
-  const n = norm(text); let best: Scene | null = null, at = Infinity
+  const n = norm(text).replace(/\.$/, ''); let best: Scene | null = null, at = Infinity
   for (const [s, r] of VERBS) { const i = n.search(r); if (i >= 0 && i < at) { at = i; best = s } }
   return best ?? (step.res === 'plaque' ? 'revenir' : step.res === 'four' ? 'four' : 'melanger')
 }

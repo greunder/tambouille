@@ -35,7 +35,7 @@ P10 | Laisser reposer avant de couper.` },
 { id:'legumes-rotis-pois-chiches', name:'Plaque de légumes rôtis et pois chiches', desc:'Une plaque, un four, presque rien à faire.', cuisine:'Méditerranée', reheat:four, tags:['base','facile'],
   ing:'600 g patate douce; 400 g carotte; 1 oignon rouge; 400 g pois chiche cuit; 5 g cumin; 4 g paprika; 40 ml huile d\'olive; sel; 60 g tahini; 1 citron',
   steps:`A12 | Couper les légumes en morceaux de 2 cm.
-A3 | Les mélanger aux pois chiches égouttés, à l’huile et aux épices sur une plaque.
+A3 | Les mélanger aux pois chiches égouttés, à l’huile et aux épices sur une plaque. Saler.
 P35 four@200 | Rôtir en remuant une fois.
 A4 <1 | Fouetter le tahini, le jus de citron et un peu d’eau. Garder la sauce à part.` },
 { id:'ratatouille', name:'Ratatouille au four', desc:'Les légumes d’été, sans surveiller la cocotte.', cuisine:'France', seasons:['ete','automne'], reheat:poele, freeze:3, tags:['base'],
@@ -50,7 +50,7 @@ A2 | Mélanger, goûter et rectifier l’assaisonnement.` },
 P20 plaque | Cuire les pommes de terre à l’eau salée.
 A5 plaque <0 | Faire revenir carottes et oignons dans l’huile, puis ajouter lentilles, concentré, thym et 750 ml d’eau.
 P28 plaque | Laisser mijoter les lentilles.
-A6 <1 | Écraser les pommes de terre avec le lait et le beurre.
+A6 <1 | Écraser les pommes de terre avec le lait et le beurre. Poivrer.
 A4 <3,4 | Étaler les lentilles puis la purée dans un plat. Couvrir de fromage.
 P20 four@200 | Gratiner.` },
 { id:'risotto-orge', name:'Orge crémeux aux champignons', desc:'Comme un risotto, mais il se réchauffe très bien.', cuisine:'Italie', seasons:['automne','hiver','printemps'], reheat:poele, freeze:2, tags:['réconfort'],
@@ -59,13 +59,13 @@ P20 four@200 | Gratiner.` },
 A8 plaque | Dorer les champignons dans l’huile, puis ajouter échalotes et ail.
 A2 plaque | Ajouter l’orge, le bouillon et 1 l d’eau.
 P32 plaque | Laisser mijoter jusqu’à ce que l’orge soit tendre.
-A3 | Hors du feu, incorporer le fromage frais, le parmesan et le persil.` },
+A3 | Hors du feu, incorporer le fromage frais, le parmesan et le persil. Poivrer.` },
 { id:'tofu-cacahuete', name:'Tofu croustillant sauce cacahuète', desc:'Riz, brocoli et une sauce dont on ne laisse rien.', cuisine:'Asie du Sud-Est', fridge:2, freeze:1, reheat:micro, tags:['protéiné'],
   ing:'400 g tofu ferme; 280 g riz basmati; 500 g brocoli; 100 g beurre de cacahuète; 45 ml sauce soja; 1 citron vert; 10 g gingembre; 20 g fécule de maïs; 30 ml huile neutre',
-  steps:`A8 | Presser le tofu et le couper en cubes. Détailler le brocoli.
+  steps:`A8 | Presser le tofu et le couper en cubes. Détailler le brocoli. Râper le gingembre.
 P12 plaque <- | Cuire le riz, puis l’étaler pour le refroidir vite.
 A3 <0 | Enrober le tofu de fécule et d’huile sur une plaque.
-P25 four@200 | Cuire le tofu.
+P25 four@200 | Cuire le tofu et sa fécule jusqu’à ce qu’ils soient dorés.
 P5 plaque <0 | Cuire le brocoli à la vapeur.
 A4 <2 | Fouetter beurre de cacahuète, soja, citron vert, gingembre et un peu d’eau chaude.` },
 { id:'gratin-chou-fleur', name:'Gratin de chou-fleur au cheddar', desc:'Sauce béchamel et croûte bien dorée.', cuisine:'Royaume-Uni', seasons:['automne','hiver','printemps'], reheat:four, tags:['réconfort'],
@@ -73,34 +73,34 @@ A4 <2 | Fouetter beurre de cacahuète, soja, citron vert, gingembre et un peu d�
   steps:`A6 | Détailler le chou-fleur en bouquets.
 P8 plaque | Les cuire à la vapeur.
 A9 plaque <0 | Faire fondre le beurre, ajouter la farine puis le lait en fouettant jusqu’à épaississement.
-A2 | Ajouter la moutarde, la muscade et les deux tiers du cheddar.
+A2 | Ajouter la moutarde, la muscade et les deux tiers du cheddar. Saler et poivrer.
 A3 <1,3 | Napper le chou-fleur et couvrir du reste de fromage.
 P22 four@200 | Gratiner.` },
 { id:'chakchouka', name:'Base chakchouka', desc:'La sauce se prépare d’avance, les œufs au dernier moment.', cuisine:'Maghreb', reheat:'Réchauffer la sauce 5 min à la poêle, y casser les œufs et couvrir 6 min, jusqu’à ce qu’ils soient bien cuits.', freeze:3, tags:['base','rapide'],
   ing:'800 g tomate concassée; 3 poivron; 2 oignon; 3 ail; 8 œuf (à ajouter le jour même); 4 g cumin; 4 g paprika; 5 g harissa; 20 ml huile d\'olive; sel',
   steps:`A9 | Émincer poivrons et oignons, hacher l’ail.
 A8 plaque | Les faire fondre dans l’huile avec les épices.
-A1 plaque | Ajouter les tomates et la harissa.
+A1 plaque | Ajouter les tomates et la harissa. Saler.
 P20 plaque | Laisser réduire. Garder les œufs crus pour le jour du repas.` },
 { id:'mac-butternut', name:'Pâtes sauce butternut', desc:'Une sauce orange, onctueuse et sans crème.', cuisine:'États-Unis', seasons:['automne','hiver'], reheat:micro, blender:true, freeze:2, tags:['réconfort','enfants'],
   ing:'400 g pâtes; 700 g butternut; 1 oignon; 2 ail; 80 g cheddar; 80 g fromage frais; 5 g moutarde; 15 ml huile d\'olive; sel; poivre',
-  steps:`A8 | Éplucher et couper la courge et l’oignon.
-P18 plaque | Les cuire à l’eau avec l’ail.
+  steps:`A8 | Éplucher et couper la courge, l’oignon et l’ail.
+P18 plaque | Les cuire à l’eau salée.
 P9 plaque <- | Cuire les pâtes al dente. Garder un verre d’eau de cuisson.
-A4 <1 | Mixer la courge avec les fromages, la moutarde et un peu d’eau de cuisson.
+A4 <1 | Mixer la courge avec les fromages, la moutarde et un peu d’eau de cuisson et l’huile. Poivrer.
 A2 <2,3 | Mélanger les pâtes et la sauce.` },
 { id:'boulettes-lentilles', name:'Boulettes de lentilles à la tomate', desc:'Moelleuses, elles se congèlent sans problème.', cuisine:'Italie', reheat:poele, freeze:3, blender:true, tags:['protéiné'],
   ing:'250 g lentille verte; 80 g flocon d\'avoine; 1 œuf; 1 oignon; 3 ail; 40 g parmesan; 800 g tomate concassée; 3 g origan; 30 ml huile d\'olive; sel; poivre',
   steps:`P25 plaque | Cuire les lentilles, puis les égoutter.
 A5 <- | Hacher l’oignon et l’ail.
-A8 <0,1 | Mixer grossièrement lentilles, avoine, œuf, parmesan et la moitié de l’oignon. Former 20 boulettes.
+A8 <0,1 | Mixer grossièrement lentilles, avoine, œuf, parmesan et la moitié de l’oignon. Saler et poivrer. Former 20 boulettes.
 P20 four@200 | Cuire les boulettes sur une plaque huilée.
 A3 plaque <1 | Faire revenir le reste d’oignon et l’ail, puis verser les tomates et l’origan.
 P15 plaque | Laisser réduire la sauce.
 A1 <3,5 | Ajouter les boulettes à la sauce.` },
 { id:'moussaka-vege', name:'Moussaka aux lentilles', desc:'Aubergines rôties, lentilles et yaourt gratiné.', cuisine:'Grèce', serves:6, seasons:['ete','automne'], reheat:four, freeze:2, tags:['réconfort'],
   ing:'900 g aubergine; 250 g lentille verte; 800 g tomate concassée; 2 oignon; 3 ail; 400 g yaourt grec; 2 œuf; 80 g feta; 2 g cannelle; 3 g origan; 40 ml huile d\'olive; sel',
-  steps:`A7 | Trancher les aubergines, les huiler et les saler. Émincer les oignons.
+  steps:`A7 | Trancher les aubergines, les huiler et les saler. Émincer les oignons et l’ail.
 P25 four@200 | Rôtir les aubergines.
 A5 plaque <0 | Faire revenir oignons et ail, puis ajouter lentilles, tomates, cannelle, origan et 400 ml d’eau.
 P30 plaque | Laisser mijoter.
@@ -110,7 +110,7 @@ P30 four@180 | Cuire jusqu’à ce que le dessus soit pris et doré.` },
 { id:'nouilles-sesame', name:'Nouilles au sésame et légumes croquants', desc:'Bonnes froides, prêtes à emporter.', cuisine:'Chine', reheat:'Se mange froid. Sortir 10 min avant et mélanger.', tags:['froid','rapide'],
   ing:'350 g nouilles de blé; 300 g carotte; 300 g chou rouge; 200 g edamame surgelé; 60 g tahini; 45 ml sauce soja; 15 ml huile de sésame; 15 ml vinaigre; 10 g gingembre; 15 g graine de sésame',
   steps:`P5 plaque | Cuire les nouilles et les edamames, puis les rincer à l’eau froide.
-A9 <- | Râper les carottes et émincer finement le chou.
+A9 <- | Râper les carottes et le gingembre, émincer finement le chou.
 A4 | Fouetter tahini, soja, huile de sésame, vinaigre et gingembre.
 A3 <0,2 | Tout mélanger et parsemer de sésame.` },
 { id:'curry-patate-douce', name:'Curry thaï patate douce et tofu', desc:'Coco, piment doux et tofu fondant.', cuisine:'Thaïlande', reheat:micro, freeze:2, tags:['rapide'],
@@ -125,27 +125,27 @@ A2 | Ajouter les petits pois encore gelés, le citron vert et la coriandre. Atte
   steps:`A5 | Hacher l’oignon et l’ail.
 A4 plaque | Les faire revenir dans l’huile avec les épices, puis ajouter les tomates.
 P12 plaque | Laisser réduire la sauce.
-A3 <0 | Écraser grossièrement les haricots avec le maïs et un tiers du cheddar.
+A3 <0 | Égoutter les haricots, puis les écraser grossièrement avec le maïs et un tiers du cheddar. Saler.
 A8 <2,3 | Farcir et rouler les tortillas, les ranger dans un plat, napper de sauce et de fromage.
 P20 four@200 | Gratiner.` },
 { id:'poivrons-farcis-quinoa', name:'Poivrons farcis au quinoa', desc:'Quinoa, feta et olives dans un poivron rôti.', cuisine:'Grèce', seasons:['ete','automne'], reheat:four, tags:['froid'],
   ing:'4 poivron; 200 g quinoa; 150 g feta; 200 g tomate cerise; 60 g olive noire; 15 g persil; 1 citron; 30 ml huile d\'olive; poivre',
   steps:`P15 plaque | Rincer et cuire le quinoa.
 A10 <- | Couper et épépiner les poivrons. Couper les tomates et les olives, hacher le persil.
-A5 <0,1 | Mélanger le quinoa, la feta, les légumes, le citron et l’huile. Farcir les poivrons.
+A5 <0,1 | Mélanger le quinoa, la feta, les légumes, le citron et l’huile. Poivrer. Farcir les poivrons.
 P35 four@190 | Cuire jusqu’à ce que les poivrons soient tendres.` },
 { id:'galettes-courgette', name:'Galettes de courgette et feta', desc:'À glisser dans une pita ou à côté d’une salade.', cuisine:'Grèce', seasons:['printemps','ete'], reheat:'Four 8 min à 200 °C pour retrouver le croustillant.', freeze:2, tags:['froid','enfants'],
-  ing:'800 g courgette; 150 g feta; 2 œuf; 120 g farine; 15 g menthe; 1 oignon rouge; 30 ml huile d\'olive; poivre; 200 g yaourt grec',
-  steps:`A6 | Râper les courgettes, les saler légèrement et hacher l’oignon.
+  ing:'800 g courgette; 150 g feta; 2 œuf; 120 g farine; 15 g menthe; 1 oignon rouge; 30 ml huile d\'olive; sel; poivre; 200 g yaourt grec',
+  steps:`A6 | Râper les courgettes, puis les saler légèrement. Hacher l’oignon et la menthe.
 P10 | Laisser dégorger les courgettes dans une passoire.
-A6 | Bien presser, puis mélanger avec feta, œufs, farine, menthe et oignon.
+A6 | Bien presser, puis mélanger avec feta, œufs, farine, menthe et oignon. Poivrer.
 A3 | Former 12 galettes sur une plaque huilée.
 P25 four@200 | Cuire en les retournant à mi-cuisson. Servir avec le yaourt.` },
 { id:'mijote-haricots-blancs', name:'Haricots blancs au chou kale et tomate séchée', desc:'Un mijoté vegan qui tient au corps.', cuisine:'Italie', seasons:['automne','hiver','printemps'], reheat:micro, freeze:3, tags:['rapide'],
   ing:'800 g haricot blanc cuit; 200 g chou kale; 80 g tomate séchée; 2 oignon; 4 ail; 400 g tomate concassée; 2 g romarin; 25 ml huile d\'olive; sel; poivre',
-  steps:`A8 | Émincer oignons, ail et tomates séchées. Retirer les côtes du chou.
+  steps:`A8 | Émincer oignons et ail, couper les tomates séchées. Retirer les côtes du chou et couper les feuilles.
 A5 plaque | Faire revenir oignons et ail dans l’huile.
-A2 plaque | Ajouter haricots, tomates, romarin et 200 ml d’eau.
+A2 plaque | Ajouter haricots égouttés, tomates concassées, romarin et 200 ml d’eau.
 P15 plaque | Laisser mijoter.
-A3 plaque | Ajouter le chou et mélanger jusqu’à ce qu’il tombe.` },
+A3 plaque | Ajouter le chou et mélanger jusqu’à ce qu’il tombe. Saler et poivrer.` },
 ] satisfies Raw[]

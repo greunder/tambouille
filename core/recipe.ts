@@ -1,4 +1,5 @@
 import { INGREDIENTS, lineCost } from './ingredients.ts'
+import { saisonsDe } from './aliments.ts'
 import type { Allergen, Diet, Line, Recipe, Season, Step } from './types.ts'
 
 /** « 500 g carotte (en rondelles); 2 oignon; sel » */
@@ -30,9 +31,11 @@ export function derive(lines: Line[]) {
 }
 export interface Raw { id: string; name: string; desc: string; cuisine: string; serves?: number; ing: string; steps: string; seasons?: Season[]; fridge?: number; freeze?: number; reheat: string; tags?: string[]; blender?: boolean }
 const ALL: Season[] = ['printemps','ete','automne','hiver']
+/** Saisons annoncées, réduites à celles où tous les produits frais sont au marché. */
+const marche = (s: Season[], lines: Line[]) => { const ok = saisonsDe(lines.map(l => l.key)), x = s.filter(q => ok.includes(q)); return x.length ? x : s }
 export function make(r: Raw): Recipe {
   try {
     const lines = parseLines(r.ing), d = derive(lines), serves = r.serves ?? 4
-    return { id: r.id, name: r.name, desc: r.desc, cuisine: r.cuisine, serves, lines, steps: parseSteps(r.steps), seasons: r.seasons ?? ALL, fridgeDays: r.fridge ?? 3, freezeMonths: r.freeze ?? 0, reheat: r.reheat, tags: r.tags ?? [], ...(r.blender ? { blender: true } : {}), allergens: d.allergens, diet: d.diet, pork: d.pork, costPerServing: d.cost / serves }
+    return { id: r.id, name: r.name, desc: r.desc, cuisine: r.cuisine, serves, lines, steps: parseSteps(r.steps), seasons: marche(r.seasons ?? ALL, lines), fridgeDays: r.fridge ?? 3, freezeMonths: r.freeze ?? 0, reheat: r.reheat, tags: r.tags ?? [], ...(r.blender ? { blender: true } : {}), allergens: d.allergens, diet: d.diet, pork: d.pork, costPerServing: d.cost / serves }
   } catch (e) { throw new Error(`${r.id} : ${(e as Error).message}`) }
 }
