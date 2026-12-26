@@ -5,7 +5,7 @@ import { film } from '../core/film.ts'
 import type { Recipe } from '../core/types.ts'
 export type T = { k: string; c: string; /** Couleur de départ quand l'aliment cuit sous nos yeux. */ de?: string; s: Forme }
 /** « ~carotte » : déjà cuite. Les noms inconnus de la matrice ne sont pas dessinés plutôt que mal dessinés. */
-const lire = (keys: string[]) => keys.filter(Boolean).flatMap(x => { const cuit = x[0] === '~', a = aliment(cuit ? x.slice(1) : x); return a ? [{ a, cuit }] : [] })
+const lire = (keys: string[]) => keys.filter(Boolean).flatMap(x => { const cuit = x[0] === '~', n = x.replace(/^~|\*.$/g, ''), e = x.slice(-2), a = aliment(n); return a ? [{ a: e === '*r' ? { ...a, forme: 'râpé' as const } : e === '*h' ? { ...a, forme: 'haché' as const } : a, cuit }] : [] })
 export const fond = (keys: string[], seuil?: number) => sauce(lire(keys), seuil)
 export function traits(keys: string[], chaud = false): T[] { const out: T[] = []; for (const { a, cuit } of lire(keys)) { const c = cuit || chaud ? a.cuit : a.cru; if (a.forme !== 'fond' && !out.some(o => o.c === c && o.s === a.forme)) out.push({ k: a.key, c, s: a.forme, ...(chaud && !cuit && a.cru !== a.cuit ? { de: a.cru } : {}) }) } return out }
 /** Un morceau d'aliment. Le contour, tiré de sa propre couleur, le détache de n'importe quel fond. */
@@ -14,6 +14,7 @@ export function Bit({ t, z = 1 }: { t: T; z?: number }) {
   const S: Record<Forme, () => React.ReactNode> = {
     pavé: () => <><rect x="-18" y="-10.5" width="36" height="21" rx="9" {...p} /><path d="M-10 -4.5H7" stroke={L} opacity=".4" strokeWidth="3.5" strokeLinecap="round" /></>,
     haché: () => <><circle cx="-5" cy="2" r="5.5" {...p} /><circle cx="5" cy="3" r="5" {...p} /><circle cy="-4" r="5.5" {...p} /></>,
+    râpé: () => <>{['M-10 -5Q-3 -9 4 -5', 'M-4 1Q4 -3 11 1', 'M-11 6Q-4 3 3 7'].map(d => <g key={d}>{trait(d, 2.6)}</g>)}</>,
     dés: () => <><rect x="-9" y="-9" width="18" height="18" rx="3.5" {...p} /><path d="M-5.5 -5.5H5" stroke={L} opacity=".45" strokeWidth="3" strokeLinecap="round" /></>,
     rond: () => <><circle r="11" {...p} /><circle r="6.5" fill={L} opacity=".3" /><g fill={o} opacity=".55"><circle cx="-3" cy="-1" r="1.1" /><circle cx="3" cy="-1" r="1.1" /><circle cy="3.4" r="1.1" /></g></>,
     lamelle: () => trait('M-11 4Q0 -9 11 4', 5.5), bâton: () => trait('M-12 1.5L12 -1.5', 5.5), nouille: () => trait('M-14 0Q-9 -9 -4 0T6 0T15 -2', 3.6),
@@ -32,8 +33,8 @@ export function Bit({ t, z = 1 }: { t: T; z?: number }) {
   }
   return <g className={t.de ? 's-cuire' : undefined} style={{ color: t.c, ...(t.de ? { ['--cru' as string]: t.de } : {}) }} transform={`scale(${z})`}>{S[t.s]()}</g>
 }
-const NB: Record<Forme, number> = { pavé: 3, haché: 11, dés: 9, rond: 7, lamelle: 8, bâton: 8, feuille: 7, bouquet: 5, champignon: 6, gousse: 4, olive: 6, crevette: 6, œuf: 3, pois: 14, grain: 0, pâte: 9, nouille: 9, couche: 4, croûte: 0, poudre: 0, fond: 0 }
-const ORDRE: Forme[] = ['couche', 'pavé', 'nouille', 'pâte', 'œuf', 'haché', 'dés', 'champignon', 'lamelle', 'bâton', 'rond', 'crevette', 'olive', 'pois', 'bouquet', 'feuille']
+const NB: Record<Forme, number> = { pavé: 3, haché: 11, râpé: 9, dés: 9, rond: 7, lamelle: 8, bâton: 8, feuille: 7, bouquet: 5, champignon: 6, gousse: 4, olive: 6, crevette: 6, œuf: 3, pois: 14, grain: 0, pâte: 9, nouille: 9, couche: 4, croûte: 0, poudre: 0, fond: 0 }
+const ORDRE: Forme[] = ['couche', 'pavé', 'nouille', 'pâte', 'œuf', 'haché', 'râpé', 'dés', 'champignon', 'lamelle', 'bâton', 'rond', 'crevette', 'olive', 'pois', 'bouquet', 'feuille']
 export const DishArt = memo(function DishArt({ id, keys }: { id: string; keys: string }) {
   const seed = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 11), r = rng(seed), U = (a: number, b: number) => a + r() * (b - a), list = keys.split('|')
   const bg = fond(list, .65) ?? '#F7E7C6', cp = `b${seed}`, lie = /chapelure|farine|avoine|yaourt|crème/.test(keys), tous = traits(list).filter(x => (NB[x.s] || x.s === 'grain') && !(x.s === 'œuf' && lie)), solides = tous.filter(x => !['oignon', 'échalote', 'ail', 'gingembre'].includes(x.k)).slice(0, 7), grain = solides.find(x => x.s === 'grain'), split = !!grain && solides.length > 1

@@ -1,6 +1,6 @@
 import type { Recipe } from './types.ts'
 import { aliment, MATRICE, saisonsDe } from './aliments.ts'
-import { film } from './film.ts'
+import { depart, film } from './film.ts'
 import { norm } from './text.ts'
 /** Grammes par part, avant cuisson : au-delà, la quantité est sans doute fausse. */
 const PORTION: [string, (k: string, f: string) => boolean, number, number][] = [
@@ -21,10 +21,14 @@ export function incoherences(r: Recipe): string[] {
     if (a.min && t && a.cuire && !plus && t < a.min) out.push(`${l.key} : ${t} min de cuisson, il en faut ${a.min}`)
     if (a.max !== null && t > a.max) out.push(`${l.key} : ${t} min de cuisson, ${a.max} suffisent`)
     if (a.couper && !f.coupes.has(l.key) && !/entier/.test(texte)) out.push(`${l.key} : jamais coupé`)
-    if (a.egoutter && !plans.some(p => /egoutt|rinc/.test(norm(p.text)) && p.keys.some(k => k.replace('~', '') === l.key))) out.push(`${l.key} : à égoutter`)
+    if (a.egoutter && !plans.some(p => /egoutt|rinc/.test(norm(p.text)) && p.keys.some(k => k.replace(/^~|\*.$/g, '') === l.key))) out.push(`${l.key} : à égoutter`)
     if (r.fridgeDays > a.frigo && !plus) out.push(`${l.key} : ${r.fridgeDays} jours au frigo, ${a.frigo} au plus`)
     if (r.freezeMonths && !a.congele && !new RegExp(`sans [^.]*${norm(l.key).split(' ')[0]}`).test(rappel)) out.push(`${l.key} : supporte mal la congélation`)
   }
+  // Chaque geste s'affiche seul : « le mélanger » ne dit plus de quoi on parle.
+  for (const p of plans) if (/^(les?|la|y|en) [a-z]+(er|ir|re)\b|^l[’'][a-z]+(er|ir|re)\b/.test(norm(p.text))) out.push(`« ${p.text} » : aliment à nommer`)
+  // Le geste qui lance le minuteur doit cuire ou attendre.
+  for (const s of r.steps) if (!s.active) { const ps = f.plans.get(s.id)!; if (!['mijoter', 'four', 'reposer'].includes(ps[depart(ps)]!.scene)) out.push(`étape ${s.id + 1} : aucun geste ne lance le minuteur`) }
   for (const s of r.seasons) if (!saisonsDe(keys).includes(s)) out.push(`hors saison : ${s}`)
   // Un aliment cité dans une étape mais absent de la liste de courses.
   for (const p of plans) {

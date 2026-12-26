@@ -1,7 +1,7 @@
 import { ALIMENTS } from '../data/aliments.ts'
 import { norm } from './text.ts'
 import type { Season } from './types.ts'
-export type Forme = 'pavé' | 'haché' | 'dés' | 'rond' | 'lamelle' | 'bâton' | 'feuille' | 'bouquet' | 'champignon' | 'gousse' | 'olive' | 'crevette' | 'œuf' | 'pois' | 'grain' | 'pâte' | 'nouille' | 'couche' | 'croûte' | 'poudre' | 'fond'
+export type Forme = 'pavé' | 'haché' | 'râpé' | 'dés' | 'rond' | 'lamelle' | 'bâton' | 'feuille' | 'bouquet' | 'champignon' | 'gousse' | 'olive' | 'crevette' | 'œuf' | 'pois' | 'grain' | 'pâte' | 'nouille' | 'couche' | 'croûte' | 'poudre' | 'fond'
 export interface Aliment { key: string; cru: string; cuit: string; forme: Forme; famille: string; gout: string
   /** Vrai : ne se mange pas cru. */
   cuire: boolean; min: number | null; max: number | null; couper: boolean; egoutter: boolean; frigo: number; congele: boolean; saisons: Season[]; mots: RegExp }

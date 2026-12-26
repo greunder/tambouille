@@ -1,7 +1,7 @@
 import type { Line, Resource } from './types.ts'
 import { norm } from './text.ts'
 import { words } from './steps.ts'
-export type Scene = 'couper' | 'raper' | 'revenir' | 'verser' | 'saler' | 'mijoter' | 'four' | 'melanger' | 'mixer' | 'ecraser' | 'rincer' | 'former' | 'couches' | 'reposer'
+export type Scene = 'couper' | 'raper' | 'revenir' | 'verser' | 'saler' | 'mijoter' | 'four' | 'melanger' | 'mixer' | 'ecraser' | 'rincer' | 'former' | 'couches' | 'napper' | 'reposer'
 const VERBS: [Scene, RegExp][] = [
   ['couper', /eminc|hach|\bcoup|tranch|taill|detaill|epluch|cisel|preleve|epepin|effeuill|effiloch|denoyaut|\bchop|slic|\bcut|dice|dicing|peel|trim|minc|krok|krój|kroj|pokro|obier/],
   ['raper', /\brap(er|ez|e)\b|\bgrat(e|ing)\b|zetrz|zetrzyj/],
@@ -10,7 +10,8 @@ const VERBS: [Scene, RegExp][] = [
   ['ecraser', /ecras|press(er|ez)|\bmash|crush|squeez|ugniat/],
   ['rincer', /rinc|\blav(er|ez)|egoutt|essor|rinse|drain|\bwash|odced|oplucz|umyj/],
   ['former', /\bform(er|ez)|faconn|roul(er|ez)|boulett|farci|shape|roll|knead|petri|ulep|formuj/],
-  ['couches', /finir par|\bpos(er|ez)\b|etal|monter|garni|fonc(er|ez)|dispos|napp|couvrir (de|du)|altern|badigeon|rang(er|ez)|repart|spread|layer|arrange|top with|uloz|rozloz/],
+  ['napper', /\bnapp(er|ez)\b/],
+  ['couches', /finir par|\bpos(er|ez)\b|etal|monter|garni|fonc(er|ez)|dispos|couvrir (de|du)|altern|badigeon|rang(er|ez)|repart|spread|layer|arrange|top with|uloz|rozloz/],
   ['saler', /\bsal(er|ez)\b|poivr(er|ez)|parsem|assaisonn|gout(er|ez)|saupoudr|season|sprinkl|\bsalt\b|dopraw|posyp/],
   ['verser', /\bvers(er|ez)|remet(tre|tez)|finir (au|a) |ajout|mouill|incorpor|delay|deglac|\badd|pour|stir in|dodaj|wlej|wsyp/],
   ['melanger', /melang|fouett|batt(re|ez)|enrob|remu|egren|\blier|\bmix\b|whisk|stir|combin|beat|toss|wymiesz|miesz|ubij/],

@@ -6,13 +6,13 @@ export default [
 { id:'poulet-basquaise', name:'Poulet basquaise', desc:'Poivrons fondants et sauce tomate.', cuisine:'France', reheat:casserole, freeze:3, tags:['protéiné'],
   ing:'700 g cuisse de poulet désossée; 3 poivron; 2 oignon; 3 ail; 800 g tomate concassée; 4 g paprika; 2 laurier; 25 ml huile d\'olive; sel; poivre',
   steps:`A10 | Émincer poivrons, oignons et ail.
-A8 plaque <- | Saler et poivrer le poulet. Le dorer dans l’huile, puis le réserver.
+A8 plaque <- | Saler et poivrer le poulet. Dorer le poulet dans l’huile, puis réserver le poulet.
 A6 plaque <0,1 | Faire revenir les légumes dans la même cocotte.
 A2 plaque | Ajouter tomates, paprika, laurier et poulet.
 P35 plaque | Laisser mijoter à couvert, jusqu’à ce que le poulet soit cuit à cœur.` },
 { id:'poulet-tikka', name:'Poulet façon tikka masala', desc:'Yaourt, tomate et épices douces.', cuisine:'Inde', reheat:casserole, freeze:2, tags:['protéiné'],
   ing:'700 g cuisse de poulet désossée; 200 g yaourt grec; 600 g tomate concassée; 100 ml crème liquide; 2 oignon; 3 ail; 20 g gingembre; 8 g garam masala; 4 g paprika; 20 ml huile neutre; sel',
-  steps:`A8 | Couper le poulet et l’enrober de yaourt, de sel et de la moitié des épices.
+  steps:`A8 | Couper le poulet, puis enrober le poulet de yaourt, de sel et de la moitié des épices.
 A6 | Se laver les mains et la planche. Émincer oignons, ail et gingembre.
 A6 plaque | Faire dorer oignons, ail et gingembre dans l’huile avec le reste des épices.
 A5 plaque <0,2 | Ajouter le poulet et le saisir.
@@ -44,7 +44,7 @@ P20 four@200 | Gratiner.` },
 { id:'boulettes-dinde', name:'Boulettes de dinde, boulgour et yaourt citronné', desc:'Des boulettes au four, une sauce fraîche.', cuisine:'Turquie', reheat:'Boulettes et boulgour : micro-ondes 2 min 30. Garder la sauce froide.', freeze:2, tags:['protéiné'],
   ing:'600 g dinde hachée; 1 oignon; 2 ail; 50 g chapelure; 1 œuf; 15 g persil; 4 g cumin; 250 g boulgour; 250 g yaourt grec; 1 citron; 25 ml huile d\'olive; sel; poivre',
   steps:`P12 plaque | Cuire le boulgour à l’eau salée.
-A10 <- | Hacher oignon, ail et persil. Mélanger avec la dinde, la chapelure, l’œuf et le cumin. Saler et poivrer. Former 20 boulettes.
+A10 <- | Hacher oignon, ail et persil. Mélanger dinde, oignon, ail, persil, chapelure, œuf et cumin. Saler et poivrer. Former 20 boulettes.
 P18 four@200 | Cuire les boulettes dans l’huile, jusqu’à ce qu’elles soient cuites à cœur.
 A3 <1 | Mélanger yaourt, citron et sel.` },
 { id:'poulet-citron-olives', name:'Poulet au citron et aux olives', desc:'Un tajine simplifié, cuit en cocotte.', cuisine:'Maroc', reheat:casserole, freeze:2, tags:['protéiné'],
@@ -58,15 +58,15 @@ P10 plaque | Finir la cuisson à découvert, puis ajouter la coriandre.` },
 { id:'porc-caramel', name:'Porc au caramel et gingembre', desc:'Laqué, salé-sucré, sur un riz tout simple.', cuisine:'Vietnam', fridge:2, freeze:1, reheat:micro, tags:['protéiné'],
   ing:'700 g échine de porc; 280 g riz basmati; 60 g sucre; 40 ml sauce poisson; 3 échalote; 3 ail; 20 g gingembre; 300 g haricot vert surgelé; poivre',
   steps:`A9 | Couper le porc en cubes. Émincer échalotes, ail et gingembre.
-A6 plaque | Faire un caramel avec le sucre, puis y enrober le porc.
+A6 plaque | Faire un caramel avec le sucre, puis enrober le porc de caramel.
 A2 plaque | Ajouter aromates, sauce poisson et 250 ml d’eau. Poivrer.
 P35 plaque | Laisser mijoter jusqu’à ce que la sauce nappe.
-P12 plaque <- | Cuire le riz, puis l’étaler pour le refroidir vite.
+P12 plaque <- | Cuire le riz, puis étaler le riz pour le refroidir vite.
 P8 plaque <- | Cuire les haricots verts à l’eau.` },
 { id:'saucisse-lentilles', name:'Saucisses aux lentilles', desc:'Un bistrot en boîte.', cuisine:'France', seasons:['automne','hiver','printemps'], reheat:casserole, freeze:2, tags:['réconfort'],
   ing:'600 g saucisse de Toulouse; 320 g lentille verte; 200 g carotte; 2 oignon; 2 ail; 2 laurier; 15 g moutarde; 10 ml huile neutre; poivre',
   steps:`A8 | Couper carottes et oignons en petits dés, hacher l’ail.
-A7 plaque <- | Dorer les saucisses dans l’huile, puis les réserver.
+A7 plaque <- | Dorer les saucisses dans l’huile, puis réserver les saucisses.
 A4 plaque <0,1 | Faire suer les légumes, puis ajouter lentilles, laurier et 900 ml d’eau.
 P15 plaque | Laisser mijoter.
 A1 plaque | Remettre les saucisses.
@@ -92,25 +92,25 @@ A3 | Égrener, puis étaler pour refroidir vite.` },
 { id:'poulet-roti-legumes', name:'Poulet rôti sur sa plaque de légumes d’hiver', desc:'Tout cuit ensemble au four.', cuisine:'France', seasons:['automne','hiver'], reheat:four, freeze:1, tags:['facile','protéiné'],
   ing:'800 g cuisse de poulet désossée; 500 g pomme de terre; 300 g panais; 300 g carotte; 2 oignon rouge; 15 g moutarde; 3 g thym; 40 ml huile d\'olive; sel; poivre',
   steps:`A12 | Couper les légumes en morceaux de 2 cm.
-A4 | Les huiler sur une plaque, saler et poivrer, puis poser le poulet badigeonné de moutarde et de thym.
+A4 | Huiler les légumes sur une plaque, saler et poivrer, puis poser le poulet badigeonné de moutarde et de thym.
 P40 four@200 | Rôtir, jusqu’à ce que le poulet soit cuit à cœur.` },
 { id:'burrito-bowl', name:'Bol burrito au bœuf', desc:'Riz au citron vert, bœuf épicé, haricots et maïs.', cuisine:'Mexique', fridge:2, freeze:1, reheat:`${micro} Congeler sans les tomates.`, tags:['protéiné'],
   ing:'400 g bœuf haché; 280 g riz basmati; 400 g haricot noir cuit; 200 g maïs; 300 g tomate cerise; 1 oignon rouge; 1 citron vert; 5 g cumin; 5 g paprika fumé; 10 ml huile neutre; sel',
-  steps:`P12 plaque | Cuire le riz, puis l’étaler pour le refroidir vite.
+  steps:`P12 plaque | Cuire le riz, puis étaler le riz pour le refroidir vite.
 A7 <- | Émincer l’oignon et couper les tomates.
 A9 plaque | Faire revenir oignon et bœuf dans l’huile avec les épices, puis ajouter haricots égouttés et maïs. Saler.
 A3 <0,2 | Assaisonner le riz de citron vert et répartir. Garder les tomates à part.` },
 { id:'saumon-teriyaki', name:'Saumon laqué, riz et edamames', desc:'Pour les deux premiers jours de la semaine.', cuisine:'Japon', fridge:2, reheat:'Micro-ondes 2 min à puissance moyenne, à couvert. Servir bien chaud à cœur.', tags:['protéiné'],
   ing:'500 g saumon; 280 g riz rond; 300 g edamame surgelé; 50 ml sauce soja; 25 g miel; 10 g gingembre; 10 g graine de sésame',
-  steps:`P15 plaque | Cuire le riz, puis l’étaler pour le refroidir vite.
-A4 <- | Râper le gingembre, puis le mélanger au soja et au miel. En napper le saumon sur une plaque.
+  steps:`P15 plaque | Cuire le riz, puis étaler le riz pour le refroidir vite.
+A4 <- | Râper le gingembre, puis mélanger soja, miel et gingembre râpé. Napper le saumon de cette sauce, sur une plaque.
 P14 four@200 | Cuire le saumon jusqu’à ce qu’il se défasse.
 P5 plaque <- | Cuire les edamames.
-A2 <0,2,3 | Répartir et parsemer de sésame.` },
+A2 <0,2,3 | Répartir riz, saumon et edamames, puis parsemer de sésame.` },
 { id:'brandade-cabillaud', name:'Parmentier de cabillaud', desc:'Purée à l’ail et poisson effeuillé.', cuisine:'France', fridge:2, reheat:four, freeze:1, tags:['réconfort'],
   ing:'900 g pomme de terre; 500 g cabillaud; 4 ail; 200 ml lait; 40 ml huile d\'olive; 30 g chapelure; 10 g persil; sel; poivre',
   steps:`A9 | Éplucher et couper les pommes de terre et l’ail.
-P20 plaque | Les cuire à l’eau salée.
+P20 plaque | Cuire pommes de terre et ail à l’eau salée.
 P9 plaque <- | Pocher le poisson dans le lait à feu doux.
 A7 <1,2 | Écraser les pommes de terre avec l’huile et le lait, puis incorporer le poisson effeuillé sans arêtes. Poivrer.
 A2 | Verser dans un plat, couvrir de chapelure et de persil.
@@ -118,7 +118,7 @@ P18 four@200 | Gratiner.` },
 { id:'curry-crevettes', name:'Curry de crevettes au coco', desc:'Prêt en vingt minutes, à manger en premier.', cuisine:'Thaïlande', fridge:2, reheat:'Casserole 5 min à feu doux. Servir bien chaud à cœur.', tags:['rapide'],
   ing:'400 g crevette cuite; 400 ml lait de coco; 35 g pâte de curry rouge; 2 poivron; 1 oignon; 200 g petit pois surgelé; 1 citron vert; 15 ml huile neutre; 10 g basilic',
   steps:`A7 | Émincer poivrons et oignon.
-A6 plaque | Les faire revenir dans l’huile avec la pâte de curry.
+A6 plaque | Faire revenir poivrons et oignon dans l’huile avec la pâte de curry.
 P10 plaque | Ajouter le lait de coco et laisser mijoter.
 A4 plaque | Ajouter petits pois et crevettes, juste le temps de bien les chauffer. Finir au citron vert et au basilic.` },
 { id:'pates-sardine', name:'Pâtes aux sardines, citron et chapelure', desc:'Le placard, version sicilienne.', cuisine:'Italie', fridge:2, reheat:'Poêle 4 min avec un trait d’eau. Servir bien chaud à cœur.', tags:['rapide'],
@@ -131,8 +131,8 @@ A3 <0,2 | Mélanger pâtes, sardines, raisins, citron et persil. Poivrer. Garder
   ing:'400 g pâtes; 320 g thon en boîte; 400 g tomate concassée; 200 g fromage frais; 1 oignon; 200 g petit pois surgelé; 100 g emmental râpé; 10 ml huile d\'olive; sel; poivre',
   steps:`P8 plaque | Cuire les pâtes en les gardant très fermes.
 A4 <- | Émincer l’oignon.
-A6 plaque | Le faire revenir dans l’huile, puis ajouter tomates, petits pois, fromage frais et thon égoutté. Saler et poivrer.
-A3 <0,2 | Mélanger dans un plat et couvrir d’emmental.
+A6 plaque | Faire revenir l’oignon dans l’huile, puis ajouter tomates, petits pois, fromage frais et thon égoutté. Saler et poivrer.
+A3 <0,2 | Mélanger pâtes et sauce dans un plat, puis couvrir d’emmental.
 P20 four@200 | Gratiner.` },
 { id:'chou-farci-deconstruit', name:'Chou farci à la cocotte, sans farcir', desc:'Tout le goût, sans le pliage.', cuisine:'France', fridge:2, seasons:['automne','hiver'], reheat:casserole, freeze:2, tags:['une cocotte'],
   ing:'800 g chou blanc; 500 g bœuf haché; 120 g riz complet; 2 oignon; 2 ail; 800 g tomate concassée; 4 g paprika; 20 ml huile neutre; sel; poivre',
@@ -142,7 +142,7 @@ A3 plaque | Ajouter chou, riz, tomates, paprika et 400 ml d’eau. Saler et poiv
 P40 plaque | Couvrir et laisser mijoter.` },
 { id:'quiche-lardons-poireaux', name:'Quiche poireaux et lardons', desc:'Froide, tiède, ou à partager à l’apéro.', cuisine:'France', serves:6, seasons:['automne','hiver','printemps'], reheat:'Four 12 min à 180 °C, ou froide.', freeze:1, tags:['froid'],
   ing:'1 pâte brisée; 600 g poireau; 150 g lardons; 4 œuf; 200 ml crème liquide; 100 ml lait; 60 g emmental râpé; poivre',
-  steps:`A6 | Laver les poireaux, puis les émincer.
+  steps:`A6 | Laver les poireaux, puis émincer les poireaux.
 A4 plaque <- | Dorer les lardons.
 P12 plaque <0,1 | Ajouter les poireaux et les laisser fondre à couvert.
 A4 <0 | Battre œufs, crème et lait. Poivrer. Foncer un moule avec la pâte.

@@ -13,6 +13,9 @@ export const remaining = (t: RunTask, now: number) => t.startedAt === undefined 
 /** La pause suspend les gestes. Ce qui cuit continue vraiment de cuire. */
 export const pause = (s: Session, now: number): Session => ({ ...s, pausedAt: now })
 export const resume = (s: Session, now: number): Session => { const d = now - (s.pausedAt ?? now), { pausedAt: _, ...r } = s; return { ...r, tasks: s.tasks.map(t => t.status === 'cours' && t.active ? { ...t, startedAt: t.startedAt! + d } : t) } }
+/** L'ordre où l'on cuisine : ce qui est lancé, l'étape à l'écran, puis la suite prévue. Un riz qui cuit seul fait passer d'autres étapes devant. */
+export const inOrder = (ts: RunTask[], cur?: string): RunTask[] => { const rang = (t: RunTask) => t.startedAt !== undefined ? 0 : t.key === cur ? 1 : 2
+  return [...ts].sort((a, b) => rang(a) - rang(b) || (a.startedAt ?? 0) - (b.startedAt ?? 0) || a.start - b.start || Number(a.active) - Number(b.active) || a.step - b.step) }
 export function nextTasks(s: Session): { ready: RunTask[]; running: RunTask[] } {
   const done = new Set(s.tasks.filter(t => t.status === 'fini').map(t => t.key)), running = s.tasks.filter(t => t.status === 'cours')
   const hob = running.filter(t => t.res === 'plaque').length, oven = running.filter(t => t.res === 'four')

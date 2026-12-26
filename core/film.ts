@@ -4,7 +4,7 @@ import { mentioned, sceneOf, type Scene } from './scenes.ts'
 import { gestures, stepLines } from './steps.ts'
 import { norm } from './text.ts'
 /** Un plan du film : un geste, sa scène, ce qu'on manipule et ce qu'il y a déjà dans le plat. */
-export interface Plan { text: string; scene: Scene; /** Aliments du geste. « ~ » devant : déjà cuit. */ keys: string[]; /** Contenu du plat pendant le geste. */ pot: string[]; need: Line[]; /** Le geste chauffe. */ chaud: boolean }
+export interface Plan { text: string; scene: Scene; /** Aliments du geste. « ~ » devant : déjà cuit. « *r » ou « *h » derrière : râpé ou haché. */ keys: string[]; /** Contenu du plat pendant le geste. */ pot: string[]; need: Line[]; /** Le geste chauffe. */ chaud: boolean }
 export interface Film { plans: Map<number, Plan[]>; /** Minutes de cuisson reçues par chaque aliment. */ temps: Map<string, number>; coupes: Set<string>; sorties: Map<number, string[]>; /** Aliments qu'aucune étape ne nomme. */ oublies: string[] }
 const FROMAGE = /feta|mozzarella|parmesan|cheddar|emmental|halloumi|ricotta|fromage/
 const GROUPES: [RegExp, (a: Aliment) => boolean][] = [
@@ -33,12 +33,12 @@ export function nommes(text: string, lines: Line[], connus: Set<string>): string
 }
 function tourner(r: Pick<Recipe, 'lines' | 'steps'>): Film {
   const plans = new Map<number, Plan[]>(), sorties = new Map<number, string[]>(), temps = new Map<string, number>(), coupes = new Set<string>(), cuits = new Set<string>(), connus = new Set<string>(), left = new Set(r.lines)
-  const tag = (k: string) => cuits.has(k) ? `~${k}` : k
+  const etat = new Map<string, string>(), tag = (k: string) => `${cuits.has(k) ? '~' : ''}${k}${etat.get(k) ?? ''}`
   for (const s of r.steps) {
     const avant = [...new Set(s.after.flatMap(i => sorties.get(i) ?? []))], out: Plan[] = []; let pot = [...avant]
     const parts = gestures(s.text)
     for (const text of parts) {
-      const n = norm(text).replace(/[^a-z0-9]+/g, ' ').trim(), geste = sceneOf(text, { active: true, ...(s.res ? { res: s.res } : {}) }), scene = !s.active && parts.length > 1 && !LAISSER.test(n) && ['verser', 'rincer', 'couches', 'couper', 'reposer', 'ecraser'].includes(geste) ? geste : sceneOf(text, s), noms = nommes(text, r.lines, connus), forts = noms.filter(k => aliment(k)?.famille !== 'matière grasse' && aliment(k)?.famille !== 'assaisonnement'), solides = forts.length ? forts : noms.filter(k => k === 'beurre'), tout = !solides.length || TOUT.test(n) || PRONOM.test(n), ajout = AJOUT.test(n) && scene !== 'couper', chaud = !!s.res && !['couper', 'raper', 'rincer', 'reposer'].includes(scene)
+      const n = norm(text).replace(/[^a-z0-9]+/g, ' ').trim(), geste = sceneOf(text, { active: true, ...(s.res ? { res: s.res } : {}) }), scene = !s.active && parts.length > 1 && !LAISSER.test(n) && ['verser', 'rincer', 'couches', 'napper', 'couper', 'reposer', 'ecraser', 'saler', 'melanger'].includes(geste) ? geste : !s.active && /^laisser (refroidir|reposer|figer)/.test(n) ? 'reposer' : sceneOf(text, s), noms = nommes(text, r.lines, connus), forts = noms.filter(k => aliment(k)?.famille !== 'matière grasse' && aliment(k)?.famille !== 'assaisonnement'), solides = forts.length ? forts : noms.filter(k => k === 'beurre'), tout = !solides.length || TOUT.test(n) || PRONOM.test(n), ajout = AJOUT.test(n) && scene !== 'couper', chaud = !!s.res && !['couper', 'raper', 'rincer', 'reposer'].includes(scene)
       if (s.res) { if (!tout) pot = ajout ? pot.filter(k => cuits.has(k) || k === 'eau') : LAISSER.test(n) || out.length ? pot : [] }
       const deja = pot, eau = /\beau\b|vapeur/.test(n) && !/laver|rincer/.test(n) || !!s.res && scene === 'mijoter' && s.res === 'plaque' && !pot.some(k => aliment(k)?.forme === 'fond' && aliment(k)?.famille !== 'matière grasse') && !noms.some(k => aliment(k)?.forme === 'fond')
       if (eau && !pot.includes('eau')) cuits.delete('eau')
@@ -47,7 +47,11 @@ function tourner(r: Pick<Recipe, 'lines' | 'steps'>): Film {
       out.push({ text, scene, keys: /\bmains\b/.test(n) ? [] : (vise.length ? vise : pot).map(tag), pot: /\bmains\b/.test(n) ? [] : (scene === 'verser' || scene === 'saler' ? [...deja, ...noms.filter(k => aliment(k)?.forme === 'fond'), ...eau ? ['eau'] : []] : scene === 'melanger' && !tout && !s.res ? [...noms, ...eau ? ['eau'] : []] : pot).filter((k, i, a) => a.indexOf(k) === i).map(tag), need, chaud })
       for (const l of need) { left.delete(l); connus.add(l.key) }
       if (['couper', 'raper', 'ecraser', 'mixer'].includes(scene) || /zeste|hach|coup/.test(n)) for (const k of vise.length ? vise : pot) coupes.add(k)
+      if (scene === 'raper') for (const k of solides) etat.set(k, '*r')
+      if (scene === 'couper') for (const k of solides) { const a = aliment(k); if (a && (a.famille === 'herbe' && /hach/.test(n) || /^(ail|gingembre)$/.test(a.key))) etat.set(k, '*h') }
       if (chaud) for (const k of pot) cuits.add(k)
+      // L'eau de cuisson part à l'évier. Celle qu'on mesure ou qu'on garde reste dans le plat.
+      if (chaud && eau && !deja.includes('eau') && !/\d (ml|cl|l) d eau|verre d eau|peu d eau/.test(n)) pot = pot.filter(k => k !== 'eau')
     }
     if (s.res) for (const k of pot) temps.set(k, (temps.get(k) ?? 0) + s.min)
     plans.set(s.id, out); sorties.set(s.id, pot)
