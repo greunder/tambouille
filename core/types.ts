@@ -29,6 +29,8 @@ export interface Profile {
   diet: Diet; noPork: boolean; allergies: Allergen[]; dislikes: string[]
   hobs: number; oven: boolean; blender: boolean; freezer: boolean
   sessionMin: number; budget: number | null; alcohol: boolean
+  /** Boutons précédent et suivant dans le lecteur, en plus du balayage. */
+  navButtons: boolean
   refMealPrice: number; refCookMin: number
 }
-export const DEFAULT_PROFILE: Profile = { done:false, people:2, meals:8, mealsPerDay:2, diet:'omnivore', noPork:false, allergies:[], dislikes:[], hobs:3, oven:true, blender:true, freezer:true, sessionMin:120, budget:null, alcohol:false, refMealPrice:9, refCookMin:35 }
+export const DEFAULT_PROFILE: Profile = { done:false, people:2, meals:8, mealsPerDay:2, diet:'omnivore', noPork:false, allergies:[], dislikes:[], hobs:3, oven:true, blender:true, freezer:true, sessionMin:120, budget:null, alcohol:false, navButtons:false, refMealPrice:9, refCookMin:35 }

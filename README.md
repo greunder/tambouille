@@ -19,8 +19,12 @@ Ouvre ensuite http://localhost:4747. Pour arrêter : `Ctrl + C`. Pour changer de
 
 - **Recettes** : touche « + » pour mettre un plat au menu. 62 recettes écrites pour le batch cooking, environ 3 300 recettes libres en plus, et les tiennes (à la main ou par adresse).
 - **Menu** : coche un plat, plusieurs, ou aucun pour tout faire, puis « Cuisiner ». Les étapes des plats s'entrelacent selon tes plaques et ton four.
-- **Lecteur** : un geste par écran, avec son animation et ses quantités. Balaye l'écran pour avancer ou revenir, ou utilise précédent, pause, suivant ; le reste est dans « Options » (lecture à voix haute, toutes les étapes). Les minuteurs sonnent même sur une autre page.
+- **Lecteur** : un geste par écran, avec son animation et ses quantités. Balaye l'écran pour avancer ou revenir (les boutons précédent et suivant se réactivent dans Réglages) ; le reste est dans « Options » (lecture à voix haute, toutes les étapes). Les minuteurs sonnent même sur une autre page.
 - **Courses** : quantités additionnées et rangées par rayon.
+
+- **Matrice des aliments** : couleur crue et cuite, forme, goût, cuisson, garde et saison de chaque aliment, dans `data/aliments.ts`. Elle colore les animations et contrôle les 62 recettes à chaque test.
+
+L'interface s'adapte au téléphone (barre en bas), à la tablette (rail étroit) et à l'ordinateur (colonne, fiche sur deux colonnes, étapes à côté du lecteur).
 
 Dans Réglages, on trouve aussi l'apéro et les cocktails, les idées de plats, les progrès et le suivi du frigo.
 

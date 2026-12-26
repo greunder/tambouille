@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { RECIPES } from '../data/recipes/index.ts'
 import { schedule } from '../core/scheduler.ts'
-import { addTime, createSession, finishTask, nextTasks, pause, remaining, resume, startTask } from '../core/session.ts'
+import { addTime, createSession, finishTask, inOrder, nextTasks, pause, remaining, resume, startTask } from '../core/session.ts'
 import { boxStatus, canFreeze, DAY, eat, thawBox, toBoxes } from '../core/fridge.ts'
 const mk = (n: number, hobs: number) => createSession(schedule(RECIPES.slice(0, n).map(recipe => ({ recipe, factor: 1 })), { hobs, oven: true }), [], hobs, 0)
 test('une session se termine toujours, même avec une plaque', () => { let s = mk(4, 1), now = 0, guard = 0; while (!s.finishedAt && guard++ < 500) { const { ready, running } = nextTasks(s); now += 60000; const t = ready[0]; s = t ? startTask(s, t.key, now) : finishTask(s, running[0]!.key, now); if (t?.active) s = finishTask(s, t.key, now) } expect(s.finishedAt).toBeGreaterThan(0) })
@@ -14,3 +14,4 @@ test('frigo', () => {
   expect(boxStatus(b[0]!, now + 3 * DAY)).toBe('aujourd’hui'); expect(boxStatus(b[0]!, now + 4 * DAY)).toBe('dépassé')
   expect(canFreeze(b[0]!, now + 3 * DAY)).toBe(false); expect(canFreeze(thawBox(b[1]!, now), now)).toBe(false); expect(eat(b, b[1]!.id, 2).length).toBe(1)
 })
+test('les étapes suivent l’ordre de la cuisine, sans trou', () => { for (const recipe of RECIPES) { let s = createSession(schedule([{ recipe, factor: 1 }], { hobs: 2, oven: true }), [], 2, 0), now = 0, vu = 0; for (let i = 0; i < 200 && !s.finishedAt; i++) { now += 1000; const { ready, running } = nextTasks(s), t = ready[0]; if (!t) { s = finishTask(s, running[0]!.key, now); continue } const o = inOrder(s.tasks, t.key), n = o.findIndex(x => x.key === t.key); expect(n, recipe.id).toBe(vu++); expect(o.slice(0, n).every(x => x.startedAt !== undefined), recipe.id).toBe(true); s = startTask(s, t.key, now); if (t.active) s = finishTask(s, t.key, now) } expect(vu, recipe.id).toBe(s.tasks.length) } })

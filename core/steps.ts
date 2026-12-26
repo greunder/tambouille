@@ -25,7 +25,7 @@ export function stepLines(r: Pick<Recipe, 'lines' | 'steps'>): Map<number, Line[
   return out
 }
 /** Noms qui ressemblent à des infinitifs. */
-const NOUNS = 'poivre|beurre|gingembre|concombre|sucre|laurier|cidre|vinaigre|chèvre|cuillère|poudre|matière|poire|verre|reste|entière|première|dernière|autre|ordre|centre|quatre|notre|votre|encore|terre|légère'
+const NOUNS = 'poivre|beurre|gingembre|concombre|sucre|laurier|cidre|vinaigre|chèvre|cuillère|poudre|matière|poire|verre|reste|entière|première|dernière|autre|ordre|centre|quatre|notre|votre|encore|terre|légère|chapelure|levure|confiture|nature|température'
 const END = '(?![a-zà-ÿœ])'
 const NEXT = new RegExp(`(?:, puis |, et |, | puis )(?=(?:(?:les? |la |l[’']|y |en |bien )+)?(?!(?:${NOUNS})${END})[a-zà-ÿœ]+(?:er|ir|re)${END})`, 'i')
 /** Une action par écran : « Émincer l'ail, puis râper… » devient deux gestes. */
